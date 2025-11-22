@@ -1,0 +1,59 @@
+plugins {
+    id 'com.android.library'
+    id 'maven-publish'
+}
+
+group = 'com.github.wildercs'
+version = '1.2.0'
+
+android {
+    namespace "com.wildercs.nlviewpager"
+    // Puedes usar 24 para ser más coherente con appcompat 24.x
+    compileSdkVersion 34
+
+    defaultConfig {
+        minSdkVersion 14
+        targetSdkVersion 34
+
+        versionCode 2
+        versionName "2.0"
+
+        testInstrumentationRunner "android.support.test.runner.AndroidJUnitRunner"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android.txt'),
+                    'proguard-rules.pro'
+        }
+    }
+
+    // 👇 Aquí decimos qué variante se va a publicar
+    publishing {
+        singleVariant("release") {
+            withSourcesJar()   // genera automáticamente el -sources.jar
+            // withJavadocJar() // si quieres también javadoc.jar (opcional)
+        }
+    }
+}
+
+dependencies {
+    implementation 'com.android.support:appcompat-v7:24.0.0'
+}
+
+// 👇 SOLO este bloque de publishing, sin afterEvaluate extra,
+// y SIN tareas generateSourcesJar / generateJavadocs, para simplificar.
+afterEvaluate {
+    publishing {
+        publications {
+            create("release", MavenPublication) {
+                from components["release"]
+
+                groupId = 'com.github.wildercs'
+                artifactId = 'nlviewpager'
+                version = '1.1.0'
+            }
+        }
+    }
+}
